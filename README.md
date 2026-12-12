@@ -1,58 +1,144 @@
-# NEXUS
+<div align="center">
 
-> **Universal, Modular AI Agent Orchestration and Engineering Framework**
+<img src="assets/nexus-hero.svg" alt="NEXUS — Universal AI Agent Orchestration Framework" width="100%">
 
-**Status:** Phases A–D (Discovery, Architecture, Specification, Implementation Plan) are complete and awaiting Phase D review before starting Phase E (Implementation). No production code has been written yet.
+**Runtime-neutral · Provider-neutral · Modular**
 
-## Overview
+[Architecture](docs/phase-b/01-architecture-overview.md) ·
+[Roadmap](ROADMAP.md) ·
+[Documentation](docs/) ·
+[License](LICENSE)
 
-NEXUS is a runtime-neutral, provider-neutral platform for defining, composing, executing, supervising, evaluating, and auditing AI agents and software engineering workflows. Instead of hard-coding a fixed set of agents or tying workflows to a single IDE or CLI harness, NEXUS separates:
+</div>
 
-- **Canonical Specifications** (agents, tasks, workflows, policies, skills, tools)
-- **Orchestration & State Management** (bounded DAG + state machine with checkpoints)
-- **Security & Trust Boundaries** (least-privilege profiles, explicit approval gates, untrusted-data isolation)
-- **Context & Memory Subsystems** (budgeted context assembly, scoped persistent memory)
-- **Runtime & Provider Adapters** (exporting/bridging to OpenCode, GitHub Copilot / VS Code, Claude Code, OpenAI Codex, Cursor, Windsurf, Cline, Roo Code, and Standalone CLI/API)
+---
 
-## Technology Stack (Planned)
+## What is NEXUS?
 
-- **Core Runtime, CLI, Schemas & Adapters:** TypeScript (Node.js 22+ LTS, `pnpm` workspace monorepo)
-- **Optional Sidecars (AST/Graph Context, ML/Evaluations, Data Processing):** Python 3.11+
+NEXUS is a modular framework for defining, validating, orchestrating, and auditing AI-agent workflows across multiple development environments.
 
-## Documentation Map
+It separates canonical agent and workflow specifications from runtime-specific exports, so project definitions are not tied to one coding assistant or IDE.
 
-### Phase A — Discovery & Research
-- [Repository Inventory & Project State](docs/phase-a/01-repository-inventory.md)
-- [Reference Research Matrix (10 Repositories)](docs/phase-a/02-reference-research-matrix.md)
-- [Requirements, Assumptions & Risk Register](docs/phase-a/03-requirements-and-risks.md)
+## Core capabilities
 
-### Phase B — Architecture
-- [Architecture Overview, Diagrams & Design Review](docs/phase-b/01-architecture-overview.md)
-- [Core Domain Model & Agent Specification](docs/phase-b/02-domain-model-and-agent-spec.md)
-- [Orchestration & SDLC Workflows](docs/phase-b/03-orchestration-and-workflows.md)
-- [Permission, Security & Threat Model](docs/phase-b/04-security-and-threat-model.md)
-- [Context Engineering & Scoped Memory](docs/phase-b/05-context-and-memory-architecture.md)
-- [Tools, Skills, Connectors & Model Routing](docs/phase-b/06-tools-skills-and-model-routing.md)
-- [Evaluation & Observability Architecture](docs/phase-b/07-evaluation-and-observability.md)
-- [Runtime Capability Compatibility Matrix](docs/phase-b/08-runtime-compatibility-matrix.md)
+| Area | What it provides |
+|---|---|
+| Canonical specifications | Validated agent, workflow, task, tool, and permission contracts |
+| Orchestration | DAG scheduling, task state transitions, approval gates, and run recovery |
+| Security | Permission profiles, scoped file operations, policy checks, and secret redaction |
+| Tools | A registry and policy-gated core tools |
+| Traceability | Append-only JSONL events, audit queries, and run-state reconstruction |
+| Runtime adapters | Export support for 9 runtimes |
+| CLI | Workspace initialization, validation, export, run/resume, status, trace, and audit commands |
+| Python sidecars | Optional AST/import graph analysis and deterministic evaluation utilities |
 
-### Phase C — Specification
-- [Consistency Audit & Functional/Non-Functional Requirements](docs/phase-c/01-consistency-review-and-requirements.md)
-- [Canonical Schemas & Adapter Contracts](docs/phase-c/02-schemas-and-contracts.md)
-- [Core Modules, APIs, Events & Error Semantics](docs/phase-c/03-core-modules-api-and-error-semantics.md)
-- [Security, Validation, Acceptance Criteria & Test Scenarios](docs/phase-c/04-security-validation-and-test-strategy.md)
+## Supported runtimes
 
-### Phase D — Implementation Plan
-- [Implementation Roadmap, Dependency Graph & MVP Scope](docs/phase-d/01-implementation-roadmap-and-dependencies.md)
-- [Milestones & Atomic Task Breakdown](docs/phase-d/02-milestones-and-task-breakdown.md)
-- [Testing Strategy, CI/CD, Security Checklist & Risk Plan](docs/phase-d/03-testing-cicd-security-and-risks.md)
+NEXUS currently includes adapter implementations for:
 
-### Architecture Decision Records (ADRs)
-- [ADR Index](docs/adr/README.md)
-- [ADR-001: TypeScript Core with Optional Python Sidecars](docs/adr/ADR-001-typescript-core-python-sidecars.md)
-- [ADR-002: Canonical Specifications with Runtime Adapters](docs/adr/ADR-002-canonical-spec-with-runtime-adapters.md)
-- [ADR-003: Hybrid DAG and State-Machine Orchestration](docs/adr/ADR-003-hybrid-dag-state-machine-orchestration.md)
-- [ADR-004: Least Privilege and Untrusted Data Boundary](docs/adr/ADR-004-least-privilege-and-untrusted-data-boundary.md)
-- [ADR-005: AST-Graph Context and Scoped Memory](docs/adr/ADR-005-ast-graph-context-and-scoped-memory.md)
-- [ADR-006: Evidence-Gated Completion and Isolated Evaluations](docs/adr/ADR-006-evidence-gated-completion-and-isolated-evals.md)
-- [ADR-007: Monorepo Package Layout and Hybrid JSONL + SQLite Persistence](docs/adr/ADR-007-monorepo-layout-and-jsonl-sqlite-persistence.md)
+- OpenCode
+- GitHub Copilot / VS Code
+- Claude Code
+- OpenAI Codex
+- Cursor
+- Windsurf
+- Cline
+- Roo Code
+- Standalone
+
+Adapter export capability is not the same as a fully native execution integration. Runtime-specific behavior and capability differences are documented in the compatibility matrix.
+
+## Architecture at a glance
+
+```mermaid
+flowchart LR
+    A[Runtime / IDE] --> B[ NEXUS Adapters ]
+    B --> C[Canonical NEXUS Core]
+    C --> D[Policy Gate]
+    C --> E[Orchestrator]
+    C --> F[Tool Registry]
+    C --> G[Trace & Persistence]
+    E --> H[Workflow DAG]
+    C -. optional .-> I[Python Sidecars]
+```
+
+The TypeScript monorepo contains:
+
+- `packages/core` — schemas, validation, policy enforcement, orchestration, tools, traces, and sidecar client.
+- `packages/adapters` — runtime capability contracts and export adapters.
+- `packages/providers` — provider abstractions.
+- `packages/cli` — command-line interface.
+- `sidecars/python` — optional Python graph and evaluation utilities.
+
+## Requirements
+
+- Node.js 22 or newer
+- pnpm (workspace package manager)
+- Python 3.11+ only for optional Python sidecars
+
+## Installation
+
+```bash
+git clone https://github.com/zythra20/NEXUS.git
+cd NEXUS
+pnpm install
+```
+
+## Development checks
+
+The repository defines these root scripts:
+
+```bash
+pnpm build
+pnpm test
+pnpm typecheck
+pnpm lint
+pnpm format:check
+```
+
+The project has reported **35 passing tests across 15 suites** in its offline Node.js 18 test environment. This is an implementation checkpoint, not a claim that the full supported toolchain has passed.
+
+**Verification status:** Node.js 22+, official TypeScript type-checking, pnpm workspace validation, lint/format checks, and Windows/macOS CI still require verification in a supported networked environment. NEXUS should not yet be considered production-ready.
+
+## CLI
+
+The CLI exposes the following command groups:
+
+```text
+nexus init
+nexus validate
+nexus export
+nexus run
+nexus resume
+nexus status
+nexus trace
+nexus audit
+```
+
+For command-specific options, use:
+
+```bash
+nexus --help
+```
+
+`init`, `validate`, and `export` provide workspace setup, specification validation, and runtime export workflows. The current `run` and `resume` paths still contain placeholder executor behavior; they are not yet a complete autonomous agent execution engine.
+
+## Documentation
+
+- [Phase A — Discovery & Research](docs/phase-a/)
+- [Phase B — Architecture](docs/phase-b/)
+- [Phase C — Specification](docs/phase-c/)
+- [Phase D — Implementation Plan](docs/phase-d/)
+- [Architecture Decision Records](docs/adr/)
+- [Implementation Roadmap](ROADMAP.md)
+- [Python Sidecars](sidecars/python/README.md)
+
+## Project status
+
+The implementation roadmap M0–M6 has been completed according to the project progress reports. The project is currently in the **verification and stabilization** stage.
+
+Completed implementation does not imply production readiness. See the verification status above and the [roadmap](ROADMAP.md) for remaining work.
+
+## License
+
+NEXUS is released under the [MIT License](LICENSE).
