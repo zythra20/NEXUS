@@ -1,0 +1,17 @@
+{
+  "name": "@nexus/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "bin": {
+    "nexus": "./dist/bin.js"
+  },
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "dependencies": {
+    "@nexus/core": "workspace:*",
+    "@nexus/providers": "workspace:*",
+    "@nexus/adapters": "workspace:*"
+  }
+}

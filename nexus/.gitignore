@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.nexus/runs/
+.nexus/cache/
+.nexus/worktrees/
+.env
+.env.*
+*.log
+.DS_Store

@@ -1,0 +1,12 @@
+{
+  "name": "@nexus/adapters",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "dependencies": {
+    "@nexus/core": "workspace:*"
+  }
+}
